@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Study Companion</title>
     <style>
         :root {
-            --primary: #FF69B4; /* Hot Pink Default */
+            --primary: #FF69B4;
+            /* Hot Pink Default */
             --bg-body: #F5F7FA;
             --bg-card: #FFFFFF;
             --text-main: #333333;
             --text-sec: #777777;
             --border: #E0E0E0;
-            --shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             --radius: 16px;
             --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
@@ -23,88 +25,396 @@
             --text-main: #FFFFFF;
             --text-sec: #AAAAAA;
             --border: #444444;
-            --shadow: 0 4px 12px rgba(0,0,0,0.3);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body { margin: 0; padding: 0; font-family: var(--font); background: var(--bg-body); color: var(--text-main); height: 100vh; overflow: hidden; transition: background 0.3s, color 0.3s; }
-        
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font);
+            background: var(--bg-body);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+
         /* Utils */
-        .hidden { display: none !important; }
-        .flex { display: flex; }
-        .flex-col { flex-direction: column; }
-        .items-center { align-items: center; }
-        .justify-center { justify-content: center; }
-        .justify-between { justify-content: space-between; }
-        .p-4 { padding: 1rem; }
-        .gap-2 { gap: 0.5rem; }
-        .gap-4 { gap: 1rem; }
-        .text-center { text-align: center; }
-        .bold { font-weight: 700; }
-        
+        .hidden {
+            display: none !important;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .p-4 {
+            padding: 1rem;
+        }
+
+        .gap-2 {
+            gap: 0.5rem;
+        }
+
+        .gap-4 {
+            gap: 1rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: 700;
+        }
+
         /* Animations */
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .animate-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.4s ease-out;
+        }
 
         /* Splash */
-        #splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; bg: var(--bg-body); z-index: 999; display: flex; justify-content: center; align-items: center; background: var(--bg-body); }
-        .heart-beat { animation: beat 1s infinite alternate; }
-        @keyframes beat { from { transform: scale(1); } to { transform: scale(1.1); } }
+        #splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-body);
+        }
+
+        .heart-beat {
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.1);
+            }
+        }
 
         /* App Structure */
-        #app { display: flex; flex-direction: column; height: 100%; max-width: 600px; margin: 0 auto; background: var(--bg-body); position: relative; }
-        
-        header { padding: 1rem; display: flex; align-items: center; justify-content: space-between; background: var(--bg-card); box-shadow: 0 2px 5px rgba(0,0,0,0.05); z-index: 10; }
-        header h1 { margin: 0; font-size: 1.25rem; }
-        
-        main { flex: 1; overflow-y: auto; padding: 1rem; }
+        #app {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-body);
+            position: relative;
+        }
+
+        header {
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
 
         /* Cards */
-        .card { background: var(--bg-card); padding: 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 1rem; transition: transform 0.2s; }
-        .card:active { transform: scale(0.98); }
-        .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        
+        .card {
+            background: var(--bg-card);
+            padding: 1.2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
         /* Icons (SVG placeholders) */
-        .icon { width: 24px; height: 24px; fill: var(--primary); }
-        .icon-lg { width: 48px; height: 48px; fill: var(--primary); margin-bottom: 0.5rem; }
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary);
+        }
+
+        .icon-lg {
+            width: 48px;
+            height: 48px;
+            fill: var(--primary);
+            margin-bottom: 0.5rem;
+        }
 
         /* Interactive Elements */
-        .btn { border: none; background: var(--primary); color: white; padding: 0.8rem 1.5rem; border-radius: 50px; font-size: 1rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .btn:active { opacity: 0.9; transform: scale(0.95); }
-        .btn-icon { background: transparent; padding: 0.5rem; box-shadow: none; color: var(--text-main); }
-        
-        .fab { position: absolute; bottom: 2rem; right: 1.5rem; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .btn {
+            border: none;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:active {
+            opacity: 0.9;
+            transform: scale(0.95);
+        }
+
+        .btn-icon {
+            background: transparent;
+            padding: 0.5rem;
+            box-shadow: none;
+            color: var(--text-main);
+        }
+
+        .fab {
+            position: absolute;
+            bottom: 2rem;
+            right: 1.5rem;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
 
         /* Form Elements */
-        input[type="text"], textarea, input[type="number"] { width: 100%; padding: 1rem; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; background: var(--bg-card); color: var(--text-main); margin-bottom: 1rem; }
-        textarea { resize: vertical; min-height: 100px; }
-        
-        /* Specific Views */
-        .checkbox-group { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border); }
-        .checkbox-group:last-child { border-bottom: none; }
-        .checkbox-circle { width: 24px; height: 24px; border: 2px solid var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
-        .checked .checkbox-circle { background: var(--primary); }
-        .checked-text { text-decoration: line-through; opacity: 0.6; }
+        input[type="text"],
+        textarea,
+        input[type="number"] {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            background: var(--bg-card);
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
 
-        .progress-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin-top: 0.5rem; }
-        .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.5s ease; }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Specific Views */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .checkbox-group:last-child {
+            border-bottom: none;
+        }
+
+        .checkbox-circle {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .checkbox-circle svg {
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .checked .checkbox-circle {
+            background: var(--primary);
+        }
+
+        .checked .checkbox-circle svg {
+            opacity: 1;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(22px);
+        }
+
+        .checked-text {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
 
         /* Dialog/Modal */
-        #modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 50; display: none; align-items: center; justify-content: center; }
-        .modal { background: var(--bg-card); width: 90%; max-width: 400px; padding: 1.5rem; border-radius: var(--radius); animation: fadeIn 0.2s; }
-        .modal h2 { margin-top: 0; }
-        .modal-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1rem; }
+        #modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            width: 90%;
+            max-width: 400px;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            animation: fadeIn 0.2s;
+        }
+
+        .modal h2 {
+            margin-top: 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
 
         /* Pomodoro */
-        .timer-display { font-size: 4rem; font-weight: 700; color: var(--primary); margin: 2rem 0; }
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 2rem 0;
+        }
     </style>
 </head>
+
 <body>
 
     <!-- Splash Screen -->
     <div id="splash">
         <div class="text-center">
-            <svg class="icon-lg heart-beat" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg class="icon-lg heart-beat" viewBox="0 0 24 24">
+                <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
             <h2 style="color:var(--primary)">Made for you<br>with love</h2>
         </div>
     </div>
@@ -113,11 +423,16 @@
     <div id="app" class="hidden">
         <header>
             <button id="back-btn" class="btn btn-icon hidden" onclick="router.go('home')">
-                <svg viewBox="0 0 24 24" class="icon" style="fill:var(--text-main)"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                <svg viewBox="0 0 24 24" class="icon" style="fill:var(--text-main)">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+                </svg>
             </button>
             <h1 id="page-title">Dashboard</h1>
             <button class="btn btn-icon" onclick="router.go('settings')">
-                <svg viewBox="0 0 24 24" class="icon" style="fill:var(--text-main)"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L5.09 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.24.41.48.41h3.84c.24 0 .43-.17.47-.41l.36-2.54c.59-.24 1.13-.57 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.08-.47-.12-.61l-2.03-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                <svg viewBox="0 0 24 24" width="24" height="24" class="icon" style="fill:var(--text-main)">
+                    <path
+                        d="M19.43 12.98c.04-.32.07-.64.07-.98 0-.34-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.5.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98 0 .33.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z" />
+                </svg>
             </button>
         </header>
 
@@ -151,25 +466,25 @@
             settings: JSON.parse(localStorage.getItem('settings')) || { theme: 'light', color: '#FF69B4' },
 
             save(key) { localStorage.setItem(key, JSON.stringify(this[key])); },
-            
+
             addTask(text) { this.tasks.push({ id: Date.now(), text, done: false }); this.save('tasks'); },
-            toggleTask(id) { const t = this.tasks.find(x => x.id == id); if(t) t.done = !t.done; this.save('tasks'); },
-            
+            toggleTask(id) { const t = this.tasks.find(x => x.id == id); if (t) t.done = !t.done; this.save('tasks'); },
+
             addHabit(text) { this.habits.push({ id: Date.now(), text, streak: 0, last: null }); this.save('habits'); },
-            checkHabit(id) { 
-                const h = this.habits.find(x => x.id == id); 
+            checkHabit(id) {
+                const h = this.habits.find(x => x.id == id);
                 const today = new Date().toDateString();
-                if(h && h.last !== today) { h.streak++; h.last = today; this.save('habits'); return true; }
+                if (h && h.last !== today) { h.streak++; h.last = today; this.save('habits'); return true; }
                 return false;
             },
 
             addGoal(text, target) { this.goals.push({ id: Date.now(), text, current: 0, target: parseFloat(target) }); this.save('goals'); },
-            updateGoal(id, val) { const g = this.goals.find(x => x.id == id); if(g) g.current = val; this.save('goals'); },
-            
-            addNote(title, content, id=null) {
-                if(id) {
+            updateGoal(id, val) { const g = this.goals.find(x => x.id == id); if (g) g.current = val; this.save('goals'); },
+
+            addNote(title, content, id = null) {
+                if (id) {
                     const n = this.notes.find(x => x.id == id);
-                    if(n) { n.title = title; n.content = content; }
+                    if (n) { n.title = title; n.content = content; }
                 } else {
                     this.notes.push({ id: Date.now(), title, content, date: new Date().toLocaleDateString() });
                 }
@@ -222,7 +537,7 @@
                             <div class="card" onclick="router.go('tasks')">
                                 <svg class="icon-lg" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
                                 <div class="bold">Tasks</div>
-                                <div style="font-size:0.8rem; color:var(--text-sec)">${db.tasks.filter(t=>!t.done).length} pending</div>
+                                <div style="font-size:0.8rem; color:var(--text-sec)">${db.tasks.filter(t => !t.done).length} pending</div>
                             </div>
                             <div class="card" onclick="router.go('habits')">
                                 <svg class="icon-lg" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg>
@@ -280,7 +595,7 @@
 
                 if (page === 'note-edit') {
                     title.innerText = params ? 'Edit Note' : 'New Note';
-                    const n = params ? db.notes.find(x => x.id == params) : { title:'', content:'' };
+                    const n = params ? db.notes.find(x => x.id == params) : { title: '', content: '' };
                     main.innerHTML = `
                         <div class="animate-in">
                             <input type="text" id="note-title-in" placeholder="Title" value="${n.title}">
@@ -311,14 +626,17 @@
                         <div class="animate-in">
                             <div class="card flex justify-between items-center">
                                 <b>Dark Mode</b>
-                                <div class="checkbox-circle ${db.settings.theme === 'dark' ? 'checked' : ''}" onclick="app.handlers.toggleTheme()"></div>
+                                <label class="switch">
+                                    <input type="checkbox" ${db.settings.theme === 'dark' ? 'checked' : ''} onchange="app.handlers.toggleTheme()">
+                                    <span class="slider"></span>
+                                </label>
                             </div>
                             <div class="card">
                                 <b>Theme Color</b>
                                 <div class="flex gap-4" style="margin-top:1rem; flex-wrap:wrap">
-                                    ${['#FF69B4', '#9C27B0', '#009688', '#2196F3', '#FF9800'].map(c => 
-                                        `<div style="width:40px; height:40px; background:${c}; border-radius:50%; cursor:pointer; border:2px solid ${db.settings.color==c?'var(--text-main)':'transparent'}" onclick="app.handlers.setColor('${c}')"></div>`
-                                    ).join('')}
+                                    ${['#FF69B4', '#9C27B0', '#009688', '#2196F3', '#FF9800'].map(c =>
+                        `<div style="width:40px; height:40px; background:${c}; border-radius:50%; cursor:pointer; border:2px solid ${db.settings.color == c ? 'var(--text-main)' : 'transparent'}" onclick="app.handlers.setColor('${c}')"></div>`
+                    ).join('')}
                                 </div>
                             </div>
                             <div class="card">
@@ -345,19 +663,19 @@
             renderList(type) {
                 const con = document.getElementById('list-container');
                 con.innerHTML = '';
-                
-                if(type === 'tasks') {
-                    db.tasks.sort((a,b) => a.done - b.done).forEach(t => {
+
+                if (type === 'tasks') {
+                    db.tasks.sort((a, b) => a.done - b.done).forEach(t => {
                         con.innerHTML += `
-                            <div class="checkbox-group ${t.done?'checked':''}" onclick="app.handlers.toggleTask(${t.id})">
+                            <div class="checkbox-group ${t.done ? 'checked' : ''}" onclick="app.handlers.toggleTask(${t.id})">
                                 <div class="checkbox-circle"><svg class="icon" style="fill:white; width:16px" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
-                                <span class="${t.done?'checked-text':''}">${t.text}</span>
+                                <span class="${t.done ? 'checked-text' : ''}">${t.text}</span>
                             </div>
                         `;
                     });
                 }
-                
-                if(type === 'habits') {
+
+                if (type === 'habits') {
                     db.habits.forEach(h => {
                         const isDone = h.last === new Date().toDateString();
                         con.innerHTML += `
@@ -374,7 +692,7 @@
                     });
                 }
 
-                if(type === 'goals') {
+                if (type === 'goals') {
                     db.goals.forEach(g => {
                         const pct = Math.min(100, (g.current / g.target) * 100);
                         con.innerHTML += `
@@ -389,7 +707,7 @@
                     });
                 }
 
-                if(type === 'notes') {
+                if (type === 'notes') {
                     db.notes.forEach(n => {
                         con.innerHTML += `
                             <div class="card" onclick="router.go('note-edit', ${n.id})">
@@ -420,23 +738,23 @@
             handlers: {
                 fab() {
                     const page = router.current;
-                    if(page === 'tasks') ui.showModal('New Task', '<input id="input-task" type="text" placeholder="Task name" autofocus>', () => {
+                    if (page === 'tasks') ui.showModal('New Task', '<input id="input-task" type="text" placeholder="Task name" autofocus>', () => {
                         const val = document.getElementById('input-task').value;
-                        if(val) { db.addTask(val); ui.renderList('tasks'); }
+                        if (val) { db.addTask(val); ui.renderList('tasks'); }
                     });
-                    if(page === 'habits') ui.showModal('New Habit', '<input id="input-habit" type="text" placeholder="Habit name">', () => {
+                    if (page === 'habits') ui.showModal('New Habit', '<input id="input-habit" type="text" placeholder="Habit name">', () => {
                         const val = document.getElementById('input-habit').value;
-                        if(val) { db.addHabit(val); ui.renderList('habits'); }
+                        if (val) { db.addHabit(val); ui.renderList('habits'); }
                     });
-                    if(page === 'goals') ui.showModal('New Goal', '<input id="input-g-title" type="text" placeholder="Goal"><input id="input-g-target" type="number" placeholder="Target Amount">', () => {
+                    if (page === 'goals') ui.showModal('New Goal', '<input id="input-g-title" type="text" placeholder="Goal"><input id="input-g-target" type="number" placeholder="Target Amount">', () => {
                         const t = document.getElementById('input-g-title').value;
                         const amt = document.getElementById('input-g-target').value;
-                        if(t && amt) { db.addGoal(t, amt); ui.renderList('goals'); }
+                        if (t && amt) { db.addGoal(t, amt); ui.renderList('goals'); }
                     });
-                    if(page === 'notes') router.go('note-edit');
+                    if (page === 'notes') router.go('note-edit');
                 },
                 toggleTask(id) { db.toggleTask(id); ui.renderList('tasks'); },
-                checkHabit(id) { if(db.checkHabit(id)) ui.renderList('habits'); },
+                checkHabit(id) { if (db.checkHabit(id)) ui.renderList('habits'); },
                 editGoal(id) {
                     const g = db.goals.find(x => x.id == id);
                     ui.showModal('Update Progress', `<p>${g.text}</p><input id="upd-prog" type="number" value="${g.current}">`, () => {
@@ -463,17 +781,17 @@
                     ui.render('settings');
                 }
             },
-            
+
             pomo: {
                 time: 1500,
                 interval: null,
                 start() {
-                    if(this.interval) return;
+                    if (this.interval) return;
                     document.getElementById('timer-status').innerText = 'Stay Focused!';
                     this.interval = setInterval(() => {
                         this.time--;
                         this.updateView();
-                        if(this.time <= 0) {
+                        if (this.time <= 0) {
                             clearInterval(this.interval);
                             document.getElementById('timer-status').innerText = 'Good job! 🙂';
                             this.interval = null;
@@ -492,8 +810,8 @@
                     document.getElementById('timer-status').innerText = 'Ready?';
                 },
                 updateView() {
-                    const m = Math.floor(this.time / 60).toString().padStart(2,'0');
-                    const s = (this.time % 60).toString().padStart(2,'0');
+                    const m = Math.floor(this.time / 60).toString().padStart(2, '0');
+                    const s = (this.time % 60).toString().padStart(2, '0');
                     document.getElementById('timer').innerText = `${m}:${s}`;
                 }
             }
@@ -504,4 +822,5 @@
 
     </script>
 </body>
+
 </html>
