@@ -609,8 +609,14 @@
                     title.innerText = 'Focus';
                     main.innerHTML = `
                         <div class="animate-in text-center" style="display:flex; flex-direction:column; height:80%; justify-content:center">
-                            <div class="timer-display" id="timer">25:00</div>
-                            <h3 style="color:var(--primary)" id="timer-status">Ready?</h3>
+                            <div class="flex items-center justify-center gap-4">
+                                <button class="btn btn-icon" style="font-size:1.5rem" onclick="app.pomo.adjust(-5)">-5</button>
+                                <button class="btn btn-icon" style="font-size:1.5rem" onclick="app.pomo.adjust(-1)">-</button>
+                                <div class="timer-display" id="timer" style="margin:0">25:00</div>
+                                <button class="btn btn-icon" style="font-size:1.5rem" onclick="app.pomo.adjust(1)">+</button>
+                                <button class="btn btn-icon" style="font-size:1.5rem" onclick="app.pomo.adjust(5)">+5</button>
+                            </div>
+                            <h3 style="color:var(--primary); margin-top:2rem" id="timer-status">Ready?</h3>
                             <div class="flex justify-center gap-4" style="margin-top:2rem">
                                 <button class="btn" onclick="app.pomo.start()">Start</button>
                                 <button class="btn" style="background:#555" onclick="app.pomo.pause()">Pause</button>
@@ -784,6 +790,7 @@
 
             pomo: {
                 time: 1500,
+                defaultTime: 1500,
                 interval: null,
                 start() {
                     if (this.interval) return;
@@ -805,9 +812,16 @@
                 },
                 reset() {
                     this.pause();
-                    this.time = 1500;
+                    this.time = this.defaultTime;
                     this.updateView();
                     document.getElementById('timer-status').innerText = 'Ready?';
+                },
+                adjust(min) {
+                    if (this.interval) return; // Only adjust when paused
+                    this.time += min * 60;
+                    if (this.time < 60) this.time = 60; // Min 1 min
+                    this.defaultTime = this.time; // Save as new default for reset
+                    this.updateView();
                 },
                 updateView() {
                     const m = Math.floor(this.time / 60).toString().padStart(2, '0');
