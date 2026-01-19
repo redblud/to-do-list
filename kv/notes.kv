@@ -1,0 +1,49 @@
+<NotesScreen>:
+    name: "notes"
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "Notes"
+            left_action_items: [["arrow-left", lambda x: app.switch_screen("home")]]
+            right_action_items: [["magnify", lambda x: app.show_search_note_dialog()]]
+            elevation: 2
+
+        ScrollView:
+            MDList:
+                id: note_list
+                padding: dp(10)
+                spacing: dp(10)
+
+    MDFloatingActionButton:
+        icon: "plus"
+        pos_hint: {"right": .95, "bottom": .05}
+        on_release: app.open_note_editor()
+
+<NoteEditorScreen>:
+    name: "note_editor"
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "Edit Note"
+            left_action_items: [["arrow-left", lambda x: app.switch_screen("notes")]]
+            right_action_items: [["content-save", lambda x: root.save_note()]]
+            elevation: 2
+
+        MDTextField:
+            id: note_title
+            hint_text: "Title"
+            mode: "rectangle"
+            size_hint_y: None
+            height: dp(50)
+            padding: dp(10)
+
+        MDTextField:
+            id: note_content
+            hint_text: "Write your thoughts..."
+            mode: "rectangle"
+            multiline: True
+            size_hint_y: 1
+            padding: dp(10)
+            # Remove line color to look more like a page if desired, but default is fine

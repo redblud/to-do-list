@@ -1,0 +1,156 @@
+<HomeScreen>:
+    name: "home"
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "Companion"
+            right_action_items: [["cog", lambda x: app.switch_screen("settings")]]
+            elevation: 2
+
+        ScrollView:
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: dp(20)
+                spacing: dp(20)
+                adaptive_height: True
+
+                MDLabel:
+                    text: "Today's Overview"
+                    font_style: "H5"
+                    bold: True
+                    adaptive_height: True
+
+                MDGridLayout:
+                    cols: 2
+                    spacing: dp(15)
+                    adaptive_height: True
+
+                    # Tasks Card
+                    MDCard:
+                        orientation: "vertical"
+                        padding: dp(15)
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(120)
+                        ripple_behavior: True
+                        on_release: app.switch_screen("tasks")
+                        radius: [15, 15, 15, 15]
+                        elevation: 1
+
+                        MDIcon:
+                            icon: "checkbox-marked-circle-outline"
+                            font_size: "30sp"
+                            theme_text_color: "Custom"
+                            text_color: app.theme_cls.primary_color
+                            halign: "center"
+                        
+                        MDLabel:
+                            text: "Tasks"
+                            halign: "center"
+                            bold: True
+
+                    # Habits Card
+                    MDCard:
+                        orientation: "vertical"
+                        padding: dp(15)
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(120)
+                        ripple_behavior: True
+                        on_release: app.switch_screen("habits")
+                        radius: [15, 15, 15, 15]
+                        elevation: 1
+
+                        MDIcon:
+                            icon: "repeat"
+                            font_size: "30sp"
+                            theme_text_color: "Custom"
+                            text_color: app.theme_cls.primary_color
+                            halign: "center"
+
+                        MDLabel:
+                            text: "Habits"
+                            halign: "center"
+                            bold: True
+
+                    # Goals Card
+                    MDCard:
+                        orientation: "vertical"
+                        padding: dp(15)
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(120)
+                        ripple_behavior: True
+                        on_release: app.switch_screen("goals")
+                        radius: [15, 15, 15, 15]
+                        elevation: 1
+
+                        MDIcon:
+                            icon: "flag-checkered"
+                            font_size: "30sp"
+                            theme_text_color: "Custom"
+                            text_color: app.theme_cls.primary_color
+                            halign: "center"
+
+                        MDLabel:
+                            text: "Goals"
+                            halign: "center"
+                            bold: True
+
+                    # Notes Card
+                    MDCard:
+                        orientation: "vertical"
+                        padding: dp(15)
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(120)
+                        ripple_behavior: True
+                        on_release: app.switch_screen("notes")
+                        radius: [15, 15, 15, 15]
+                        elevation: 1
+
+                        MDIcon:
+                            icon: "notebook-outline"
+                            font_size: "30sp"
+                            theme_text_color: "Custom"
+                            text_color: app.theme_cls.primary_color
+                            halign: "center"
+
+                        MDLabel:
+                            text: "Notes"
+                            halign: "center"
+                            bold: True
+
+                # Pomodoro Full Width Card
+                MDCard:
+                    orientation: "horizontal"
+                    padding: dp(20)
+                    size_hint_y: None
+                    height: dp(80)
+                    ripple_behavior: True
+                    on_release: app.switch_screen("pomodoro")
+                    radius: [15, 15, 15, 15]
+                    elevation: 1
+
+                    MDIcon:
+                        icon: "timer-outline"
+                        font_size: "40sp"
+                        theme_text_color: "Custom"
+                        text_color: app.theme_cls.primary_color
+                        size_hint_x: 0.3
+                        halign: "center"
+                        pos_hint: {"center_y": .5}
+
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        pos_hint: {"center_y": .5}
+                        
+                        MDLabel:
+                            text: "Focus Timer"
+                            font_style: "H6"
+                            bold: True
+                        MDLabel:
+                            text: "Start a session"
+                            font_style: "Caption"
+                            theme_text_color: "Secondary"

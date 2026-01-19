@@ -1,0 +1,31 @@
+<TaskItem>:
+    on_release: root.on_click()
+    IconLeftWidget:
+        icon: root.icon_name
+        theme_text_color: "Custom"
+        text_color: app.theme_cls.primary_color
+    
+    RightCheckbox:
+        active: root.is_done
+        on_active: root.on_check(self.active)
+
+<TasksScreen>:
+    name: "tasks"
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "Tasks"
+            left_action_items: [["arrow-left", lambda x: app.switch_screen("home")]]
+            elevation: 2
+
+        ScrollView:
+            MDList:
+                id: task_list
+                padding: dp(10)
+                spacing: dp(10)
+
+    MDFloatingActionButton:
+        icon: "plus"
+        pos_hint: {"right": .95, "bottom": .05}
+        on_release: app.show_add_task_dialog()

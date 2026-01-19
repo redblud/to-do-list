@@ -1,0 +1,57 @@
+<PomodoroScreen>:
+    name: "pomodoro"
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(20)
+        
+        MDTopAppBar:
+            title: "Focus Timer"
+            left_action_items: [["arrow-left", lambda x: app.switch_screen("home")]]
+            elevation: 0
+            pos_hint: {"top": 1}
+
+        MDBoxLayout:
+            orientation: "vertical"
+            adaptive_height: True
+            pos_hint: {"center_y": .5}
+            spacing: dp(30)
+
+            MDLabel:
+                id: timer_label
+                text: "25:00"
+                halign: "center"
+                font_style: "H1"
+                theme_text_color: "Custom"
+                text_color: app.theme_cls.primary_color
+                font_size: "80sp"
+
+            MDLabel:
+                id: status_label
+                text: "Ready to focus?"
+                halign: "center"
+                font_style: "H5"
+                theme_text_color: "Secondary"
+
+            MDBoxLayout:
+                orientation: "horizontal"
+                spacing: dp(20)
+                adaptive_size: True
+                pos_hint: {"center_x": .5}
+
+                MDFillRoundFlatButton:
+                    text: "Start"
+                    font_size: "18sp"
+                    on_release: root.start_timer()
+                    md_bg_color: app.theme_cls.primary_color
+
+                MDFillRoundFlatButton:
+                    text: "Pause"
+                    font_size: "18sp"
+                    on_release: root.pause_timer()
+                    md_bg_color: app.theme_cls.accent_color
+
+                MDRoundFlatButton:
+                    text: "Reset"
+                    font_size: "18sp"
+                    on_release: root.reset_timer()

@@ -1,0 +1,49 @@
+<GoalItem>:
+    orientation: "vertical"
+    padding: dp(15)
+    spacing: dp(10)
+    size_hint_y: None
+    height: dp(100)
+    radius: [15, 15, 15, 15]
+    elevation: 1
+    
+    MDBoxLayout:
+        adaptive_height: True
+        MDLabel:
+            text: root.title
+            bold: True
+            font_style: "H6"
+        MDIconButton:
+            icon: "pencil"
+            on_release: root.on_edit()
+
+    MDProgressBar:
+        value: root.progress_percent
+        color: app.theme_cls.primary_color
+        
+    MDLabel:
+        text: f"{root.current} / {root.target} {root.unit}"
+        font_style: "Caption"
+        theme_text_color: "Secondary"
+        halign: "right"
+
+<GoalsScreen>:
+    name: "goals"
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "Goals"
+            left_action_items: [["arrow-left", lambda x: app.switch_screen("home")]]
+            elevation: 2
+
+        ScrollView:
+            MDList:
+                id: goal_list
+                padding: dp(20)
+                spacing: dp(15)
+
+    MDFloatingActionButton:
+        icon: "plus"
+        pos_hint: {"right": .95, "bottom": .05}
+        on_release: app.show_add_goal_dialog()

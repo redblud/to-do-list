@@ -1,0 +1,48 @@
+<SettingsScreen>:
+    name: "settings"
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "Settings"
+            left_action_items: [["arrow-left", lambda x: app.switch_screen("home")]]
+            elevation: 2
+
+        ScrollView:
+            MDList:
+                OneLineListItem:
+                    text: "Appearance"
+                    font_style: "H6"
+                    divider: None
+                
+                TwoLineAvatarIconListItem:
+                    text: "Dark Mode"
+                    secondary_text: "Switch between Light and Dark themes"
+                    IconLeftWidget:
+                        icon: "theme-light-dark"
+                    RightSwitch:
+                        active: app.theme_cls.theme_style == "Dark"
+                        on_active: app.toggle_theme(self.active)
+
+                OneLineListItem:
+                    text: "Customization"
+                    font_style: "H6"
+                    divider: None
+
+                TwoLineListItem:
+                    text: "Theme Color"
+                    secondary_text: "Tap to cycle colors"
+                    on_release: app.cycle_primary_palette()
+
+                OneLineListItem:
+                    text: "About"
+                    font_style: "H6"
+                    divider: None
+
+                OneLineIconListItem:
+                    text: "Help & Guide"
+                    on_release: app.switch_screen("help")
+                    IconLeftWidget:
+                        icon: "help-circle-outline"
+
+<RightSwitch@IRightBodyTouch+MDSwitch>:

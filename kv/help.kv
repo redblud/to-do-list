@@ -1,0 +1,67 @@
+<HelpScreen>:
+    name: "help"
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "Help & Guide"
+            left_action_items: [["arrow-left", lambda x: app.switch_screen("settings")]]
+            elevation: 2
+
+        ScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: dp(20)
+                spacing: dp(15)
+                adaptive_height: True
+
+                MDLabel:
+                    text: "Welcome to your Compassion App! Here is how to use it:"
+                    font_style: "H6"
+                    bold: True
+                    adaptive_height: True
+
+                # Instructions Item
+                HelpItem:
+                    title: "Tasks"
+                    text: "• Tap '+' to add a new task.\n• Check the box to mark it complete.\n• Tasks reset daily in the view or you can clear them."
+
+                HelpItem:
+                    title: "Habits"
+                    text: "• Add habits you want to build.\n• Tap the fire icon to mark it done for the day.\n• Watch your streak grow!"
+
+                HelpItem:
+                    title: "Goals"
+                    text: "• Set long-term goals with a target number.\n• Tap the pencil icon to update your progress."
+
+                HelpItem:
+                    title: "Notes"
+                    text: "• Keep track of ideas or homework.\n• Tap '+' to create, tap a note to edit."
+
+                HelpItem:
+                    title: "Pomodoro Timer"
+                    text: "• Use this to focus for 25 minutes.\n• Start, Pause, or Reset the timer as needed."
+
+                HelpItem:
+                    title: "Customization"
+                    text: "• Go to Settings to toggle Dark Mode.\n• Tap 'Theme Color' to cycle through available colors."
+
+<HelpItem@MDBoxLayout>:
+    orientation: "vertical"
+    adaptive_height: True
+    spacing: dp(5)
+    title: ""
+    text: ""
+    
+    MDLabel:
+        text: root.title
+        font_style: "Subtitle1"
+        bold: True
+        theme_text_color: "Primary"
+        adaptive_height: True
+    
+    MDLabel:
+        text: root.text
+        font_style: "Body2"
+        theme_text_color: "Secondary"
+        adaptive_height: True
